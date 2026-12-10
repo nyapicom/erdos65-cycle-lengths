@@ -16,6 +16,7 @@ project:
     - "nyapicom"
 
 classification:
+  arxiv: ["math.CO"]
   msc2020: ["05C38", "05C35"]
 
 sources:
