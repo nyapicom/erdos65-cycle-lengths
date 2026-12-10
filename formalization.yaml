@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The reciprocal sum of cycle lengths is ≫ log k (Erdős Problem 65, part i)"
+  description: >-
+    A formal proof that there is c > 0 such that, for all large k, every
+    graph with n > 0 vertices and kn edges has sum of 1/a over its distinct
+    cycle lengths a at least c log k, stated as erdos_65.parts.i in
+    google-deepmind/formal-conjectures. The proof follows Gyárfás, Komlós
+    and Szemerédi (1984), Sections 2-5.
+  authors:
+    - "nyapicom"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "nyapicom"
+
+classification:
+  msc2020: ["05C38", "05C35"]
+
+sources:
+  - title: "On the distribution of cycle lengths in graphs"
+    authors:
+      - "András Gyárfás"
+      - "János Komlós"
+      - "Endre Szemerédi"
+    type: "article"
+    location: "J. Graph Theory 8 (1984), 441-462"
+    relationship: "formalizes"
+    note: >-
+      The theorem proved here is Theorem 4' of this paper, and the proof
+      follows its Sections 2-5 (Theorem 1, Corollary 1, Lemmas 1-4,
+      Proposition 1, Theorem 2, Corollaries 3-4, Theorem 3, Theorem 4).
+      Constants are chosen explicitly, maximal choices are replaced by
+      inductions or minimizers, and the iteration of Theorem 4 is an
+      induction on the number of vertices.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #65"
+    type: "web page"
+    location: "https://www.erdosproblems.com/65"
+    relationship: "background"
+  - title: "formal-conjectures: Erdős Problem 65 (erdos_65.parts.i)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/65.lean"
+    relationship: "background"
+    note: >-
+      Source of the formal statement. Its SimpleGraph.cycleLengths (from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Circumference.lean)
+      is repeated verbatim in Challenge.lean.
+    license: "Apache-2.0"
+
+status:
+  scope: >-
+    The advertised statement is proved in full, as stated in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code CLI with the Aquifer MCP server (search over stored Lean
+        results, elaboration of files against Lean 4 v4.36.0 + Mathlib, final
+        compile and axiom audit); the proof was split into sections each
+        filled by a subagent, with the parent session planning and checking.
+      cost:
+        wall_time: "about four working days (2026-12-06 to 2026-12-10), plus packaging"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent chose the target statement by a fixed rule (the next
+        research-solved statement of formal-conjectures' Erdős problems with
+        no linked formal proof), read the paper, planned the proof, wrote all
+        Lean code and checked it.
+  spend_usd: "subscription-based"
+  notes: >-
+    Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. The lemmas were kept as reusable entries there; this repository
+    depends on Mathlib only.
+
+fidelity:
+  divergences: >-
+    None known in the statement, which matches formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was checked against formal-conjectures in Lean: with the
+    definition of Challenge.lean copied next to formal-conjectures' Erdős 65
+    file, it equals SimpleGraph.cycleLengths by rfl and the advertised
+    statement is equivalent to erdos_65.parts.i by Iff.rfl. No human
+    mathematical review of the proof has been done; Lean's kernel checks it.
+
+alignment:
+  namespace: "Erdos65GKS"
+  statements:
+    - source: "Gyárfás–Komlós–Szemerédi 1984, Theorem 4' (sum of 1/a over cycle lengths a is at least c log k for graphs with n vertices and kn edges, k large)"
+      lean: "Erdos65GKS.erdos_65_parts_i"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as erdos_65.parts.i in formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement;
+  PalomarTemplate for the repository layout and checks.
