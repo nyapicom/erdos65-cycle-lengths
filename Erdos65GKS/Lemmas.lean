@@ -15,7 +15,8 @@ public import Erdos65GKS.Basic
 /-!
 # Lemmas on cycle lengths
 
-The minimum-degree core of a graph with many edges, cycle lengths of subgraphs, and estimates on
+The minimum-degree core of a graph with many edges, cycle lengths of subgraphs, the strong
+induction on a finite support used for Theorem 4 (`weight_ge_of_finset_descent`), and estimates on
 reciprocal sums of integers in intervals used by the proof in `Erdos65GKS/GKS.lean`.
 -/
 

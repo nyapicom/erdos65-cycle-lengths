@@ -33,8 +33,14 @@ sources:
       follows its Sections 2-5 (Theorem 1, Corollary 1, Lemmas 1-4,
       Proposition 1, Theorem 2, Corollaries 3-4, Theorem 3, Theorem 4).
       Constants are chosen explicitly, maximal choices are replaced by
-      inductions or minimizers, and the iteration of Theorem 4 is an
-      induction on the number of vertices.
+      inductions, minimizers or maximizers, and Theorem 1 with Corollary 1
+      is stated as a count: at least n/8 distinct cycle lengths, all at
+      most 4n + 2, of which those above the order of a subgraph H with
+      16(|V(H)| + 1) <= n contribute at least 1/96. The iteration of
+      Theorem 4 is a strong induction on the number of distinct cycle
+      lengths: each step passes to a subgraph whose cycle lengths are a
+      subset of the current ones, and a strict subset because the lengths
+      it misses carry reciprocal mass at least 1/96.
     author_endorsement: "not-contacted"
   - title: "Erdős Problem #65"
     type: "web page"
@@ -72,15 +78,40 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local machine"
       prompting_notes: >-
-        The agent chose the target statement by a fixed rule (the next
+        The human maintainer set the working method and the target-selection
+        rule and gave no mathematical guidance. Following the rule (the next
         research-solved statement of formal-conjectures' Erdős problems with
-        no linked formal proof), read the paper, planned the proof, wrote all
-        Lean code and checked it.
+        no linked formal proof), the agents chose the target, read the paper,
+        planned the proof, wrote all Lean code and checked it. Claude did
+        most of the work and assembled the final proof.
+    - method: "agent"
+      models: ["GPT-6.2-sol (gpt-6.2-sol)"]
+      framework: "Codex CLI"
+      tool_setup: >-
+        Codex CLI with the same Aquifer MCP server, working in the same
+        repository and handing over through its development plan and work log.
+      cost:
+        wall_time: "parts of 2026-12-06 and 2026-12-07"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Same working method and rule as above, no mathematical guidance from
+        the human. This agent wrote the first plan, the reduction to minimum
+        degree, and the Lean code for the rooted trees, three-quarter trees
+        and crowns of the paper's Section 2 and the crown joins, cone bounds
+        and binary maximal three-quarter trees of Section 3; Claude continued
+        from there.
   spend_usd: "subscription-based"
   notes: >-
     Produced while dogfooding Aquifer, a store of Lean-verified results for AI
     provers. The lemmas were kept as reusable entries there; this repository
-    depends on Mathlib only.
+    depends on Mathlib only. Basis for the human author credit: nyapicom
+    designed and directs Aquifer, the tool the agents used, designed and
+    directed the working method under which the proof was produced
+    (target-selection rule, the plan / subagent / check loop, verification
+    and review before submission), and decided to submit the result.
+    nyapicom did not plan the proof or write the Lean code; the proof
+    planning, all Lean code and its checking are the agents'.
 
 fidelity:
   divergences: >-

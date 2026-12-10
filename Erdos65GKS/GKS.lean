@@ -7,17 +7,30 @@ public import Mathlib.Combinatorics.SimpleGraph.Metric
 /-!
 # A logarithmic lower bound for the reciprocal sum of distinct cycle lengths
 
-Proof plan following Gyárfás–Komlós–Szemerédi (1984), §§2–5, Theorem 4′.
+Proof following Gyárfás–Komlós–Szemerédi (1984), §§2–5, Theorem 4′.
 
-Pass to a nonempty induced subgraph of minimum degree at least the edge density,
-by deleting low-degree vertices while preserving the density lower bound.
-For a graph of large minimum degree d, use the longest-path parameter p(G, ε)
-and the BFS-tree constructions of Theorems 1 and 2 to control cycle lengths.
-Theorem 3 either gives logarithmic reciprocal mass or supplies a smaller
-subgraph with minimum degree at least a fixed fraction of d.
-Corollary 1 gives constant reciprocal mass above the smaller graph's order.
-Iterate on the order, adding the contributions on disjoint length bands.
-The accumulated mass or the terminal graph's bound yields Ω(log d).
+`Solution.lean` first passes to a nonempty induced subgraph of minimum degree at least the
+edge density (`density_to_minDegree`, a vertex set maximizing `e(S) - k |S|`).
+For a graph `G` of large minimum degree `d`, with the longest-path parameter `p(G, ε)`
+(`gksPathOrder`):
+
+* Theorem 1 (`theorem1_graph`): past a fixed threshold `M`, a binary maximal three-quarter tree
+  and its crown give, whenever `δ(G) ≥ 148`, `m ≥ M` and `2 ^ m + 2 ≤ p(G, 1/82944)`, for some
+  `n ≥ m` at least `n / 8` distinct cycle lengths, all at
+  most `4 n + 2`.
+* Corollary 1 (`corollary1_subgraph`): if a subgraph `H` has `16 (|V(H)| + 1) ≤ n`, the lengths
+  above `|V(H)|` (at least `n / 16` of them) are not cycle lengths of `H` and have reciprocal sum
+  at least `1 / 96`.
+* Theorem 3 (`theorem3`, via Theorem 2, Proposition 1, Corollary 3, Lemma 4 and Corollary 4):
+  either the reciprocal sum is at least `a₃ log d`, or a subgraph `H` has minimum degree at least
+  `ε₃ d` and `2 ^ (16 (|V(H)| + 1) + M) + 2 ≤ p(G, 1/82944)`.
+* `gks_descent_step` combines the two: either `c log d`, or a subgraph `H` keeping `ε₃ d` of the
+  degree whose missed cycle lengths carry mass at least `1 / 96`.
+* Theorem 4 (`reciprocal_cycleLengths_lower_bound`): strong induction on the number of distinct
+  cycle lengths (`reciprocal_cycleLengths_of_descent`, `Lemmas.weight_ge_of_finset_descent`).
+  The cycle lengths of `H` are a subset of those of `G` (injective homomorphism), and a strict
+  subset since the missed mass is positive. Each step loses at most `log (1 / ε₃)` of `log d` and
+  gains `1 / 96` on lengths disjoint from all later ones, which yields `Ω(log d)`.
 -/
 
 @[expose] public section
@@ -4442,7 +4455,8 @@ lemma theorem3 (M : ℕ) :
   exact this.trans hmono
 
 /-- Theorem 3 and Corollary 1 of GKS give either the logarithmic bound
-directly or a smaller subgraph and a fixed reciprocal contribution above its order. -/
+directly or a subgraph keeping a fixed fraction of the minimum degree such that the cycle
+lengths of the graph that the subgraph does not realize have reciprocal sum at least `1 / 96`. -/
 lemma gks_descent_step :
     ∃ c > (0 : ℝ), ∃ b ≥ (1 : ℝ), ∃ ε > (0 : ℝ), ε < 1 ∧ ∃ mass > (0 : ℝ),
       ∀ (V : Type) [Fintype V] (G : SimpleGraph V), b < (G.minDegree : ℝ) →
